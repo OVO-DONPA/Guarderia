@@ -6,9 +6,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class RegistroCuenta extends Model
 {
-    //
-    protected $table="registro_cuentas";
+    protected $table = "registro_cuentas";
     protected $primaryKey = 'id_regcuenta';
-    protected $fillable=["id_regcuenta","id_fam","cuenta"];
+    protected $fillable = ["id_regcuenta", "id_fam", "cuenta"];
     public $timestamps = false;
+
+    public function familiar()
+    {
+        return $this->belongsTo(Familiar::class, 'id_fam');
+    }
 }

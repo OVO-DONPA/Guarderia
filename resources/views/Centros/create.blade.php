@@ -1,11 +1,11 @@
-@extends('layouts.template') 
+@extends('layouts.template')
 
 @section('content')
 
 <div class="container mt-5">
     <div class="row justify-content-center">
         <div class="col-md-6">
-            
+
             <div class="card shadow-lg">
                 <div class="card-header bg-primary text-white text-center">
                     <h4>Centros</h4>
@@ -16,7 +16,7 @@
                         @csrf
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label for="id_centro" class="form-label">Id Centros</label>
+                                <label for="id_centro" class="form-label">Centros</label>
                                 <input type="number" class="form-control" id="id_centro" name="id_centro" placeholder="Ej. 101">
                             </div>
 
@@ -30,10 +30,10 @@
                             <label for="costo" class="form-label">Costo</label>
                             <input type="number" class="form-control" id="costo" name="costo">
                         </div>
-                        
 
 
-                        
+
+
 
                         <div class="d-grid">
                             <button class="btn btn-success">

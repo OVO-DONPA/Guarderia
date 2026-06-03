@@ -4,7 +4,7 @@
 <div class="container" style="margin-top: 100px;">
     <div class="row justify-content-center">
         <div class="col-md-6">
-            
+
             <div class="card shadow-lg border-0">
                 <div class="card-header bg-primary text-white text-center">
                     <h4 class="mb-0">Registrar Nueva Cuenta</h4>
@@ -13,16 +13,16 @@
                 <div class="card-body p-4">
                     <form action="{{ route('registro_cuentas.store') }}" method="post">
                         @csrf
-                        
+
                         <div class="row">
                             {{-- ID del Registro --}}
                             <div class="col-md-12 mb-3">
-                                <label for="id_regcuenta" class="form-label fw-bold">ID Registro Cuenta</label>
-                                <input type="number" 
-                                       class="form-control" 
-                                       id="id_regcuenta" 
-                                       name="id_regcuenta" 
-                                       placeholder="Ej. 101" 
+                                <label for="id_regcuenta" class="form-label fw-bold">Registro Cuenta</label>
+                                <input type="number"
+                                       class="form-control"
+                                       id="id_regcuenta"
+                                       name="id_regcuenta"
+                                       placeholder="Ej. 101"
                                        required>
                             </div>
 

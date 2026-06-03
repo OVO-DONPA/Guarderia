@@ -30,7 +30,13 @@ class CentroController extends Controller
      */
     public function store(Request $request)
     {
-        Centro::create($request->all());
+        // Pasamos los datos manualmente asignando 'nombre' del formulario a 'nom' de la BD
+        Centro::create([
+            'id_centro' => $request->id_centro,
+            'nom'       => $request->nombre, // <-- Corrección aquí
+            'costo'     => $request->costo
+        ]);
+
         return redirect()->route('centros.index');
     }
 
@@ -55,7 +61,13 @@ class CentroController extends Controller
      */
     public function update(Request $request, Centro $centro)
     {
-        $centro->update($request->all());
+        // Al igual que en el store, asignamos manualmente para evitar el error de columna
+        $centro->update([
+            'id_centro' => $request->id_centro,
+            'nom'       => $request->nombre, // <-- Corrección aquí
+            'costo'     => $request->costo
+        ]);
+
         return redirect()->route('centros.index');
     }
 
