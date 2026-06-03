@@ -4,7 +4,6 @@
 <div class="container" style="margin-top: 100px;">
     <div class="row justify-content-center">
         <div class="col-md-6">
-            
             <div class="card shadow-lg border-0">
                 <div class="card-header bg-success text-white text-center">
                     <h4 class="mb-0">Editar Abono</h4>
@@ -17,28 +16,34 @@
 
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label for="id_abono" class="form-label">Id Abono</label>
-                                <input type="number" class="form-control bg-light" name="id_abono" 
+                                <label class="form-label">ID Abono</label>
+                                <input type="text" class="form-control bg-light"
                                        value="{{ $abono->id_abono }}" readonly>
                             </div>
-
                             <div class="col-md-6 mb-3">
-                                <label for="cantidad" class="form-label">Cantidad</label>
-                                <input type="number" class="form-control" name="cantidad" 
+                                <label class="form-label">Cantidad</label>
+                                <input type="number" class="form-control" name="cantidad"
                                        value="{{ $abono->cantidad }}" required>
                             </div>
                         </div>
 
                         <div class="mb-3">
-                            <label for="fecha" class="form-label">Fecha</label>
-                            <input type="date" class="form-control" name="fecha" 
+                            <label class="form-label">Fecha</label>
+                            <input type="date" class="form-control" name="fecha"
                                    value="{{ $abono->fecha }}" required>
                         </div>
 
                         <div class="mb-4">
-                            <label for="id_regcuenta" class="form-label">Id REG Cuenta</label>
-                            <input type="number" class="form-control" name="id_regcuenta" 
-                                   value="{{ $abono->id_regcuenta }}" required>
+                            <label class="form-label">Cuenta / Familiar</label>
+                            <select class="form-select" name="id_regcuenta" required>
+                                <option value="">-- Selecciona una cuenta --</option>
+                                @foreach($cuentas as $cuenta)
+                                <option value="{{$cuenta->id_regcuenta}}"
+                                        {{ $abono->id_regcuenta == $cuenta->id_regcuenta ? 'selected' : '' }}>
+                                    Cuenta {{$cuenta->cuenta}} — {{$cuenta->nombre_familiar}}
+                                </option>
+                                @endforeach
+                            </select>
                         </div>
 
                         <div class="d-flex justify-content-between">
@@ -49,7 +54,6 @@
                     </form>
                 </div>
             </div>
-
         </div>
     </div>
 </div>

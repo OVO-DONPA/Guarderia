@@ -23,35 +23,34 @@
                     <div class="table-responsive">
                         <table class="table table-hover table-striped align-middle text-center">
                             <thead class="table-dark">
-                                <tr>
-                                    <th>Registro</th>
-                                    <th>Familiar</th>
-                                    <th>Fecha Cuenta</th>
-                                    <th>Acciones</th>
-                                </tr>
+                            <tr>
+                                <th>ID Registro</th>
+                                <th>Familiar Responsable</th>
+                                <th>Número de Cuenta</th>
+                                <th>Acciones</th>
+                            </tr>
                             </thead>
 
                             <tbody>
-                                @foreach($cuentas as $item)
-                                    <tr>
-                                        <td class="fw-bold">{{$item->id_regcuenta}}</td>
-                                        <td>{{$item->id_fam}}</td>
-                                        <td>{{$item->cuenta}}</td>
-                                        <td>
-                                            <a class="btn btn-warning px-4" href="{{route('registro_cuentas.edit', $item->id_regcuenta)}}">
-                                                Editar
-                                            </a>
-
-                                            <form action="{{route('registro_cuentas.destroy', $item->id_regcuenta)}}" method="post" style="display:inline;">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="btn btn-danger px-4" onclick="return confirm('¿Eliminar esta cuenta?')">
-                                                    Eliminar
-                                                </button>
-                                            </form>
-                                        </td>
-                                    </tr>
-                                @endforeach
+                            @foreach($cuentas as $item)
+                            <tr>
+                                <td class="fw-bold">{{$item->id_regcuenta}}</td>
+                                <td>{{$item->nombre_familiar}}</td>
+                                <td>{{$item->cuenta}}</td>
+                                <td>
+                                    <a class="btn btn-warning px-3 mt-2" href="{{route('registro_cuentas.edit', $item->id_regcuenta)}}">
+                                        Editar
+                                    </a>
+                                    <form action="{{route('registro_cuentas.destroy', $item->id_regcuenta)}}" method="post" style="display:inline;">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-danger px-3 mt-2" onclick="return confirm('¿Eliminar esta cuenta?')">
+                                            Eliminar
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            @endforeach
                             </tbody>
                         </table>
                     </div>

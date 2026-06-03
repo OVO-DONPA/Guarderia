@@ -2,67 +2,64 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Abono;
-use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Models\Abono;
+use App\Models\RegistroCuenta;
+use App\Models\Familiar;
+use App\Models\Persona;
 
 class AbonoController extends Controller
 {
     public function index()
     {
-        /**
-         *
-         * SELECT
-         * abonos.cantidad, abonos.fecha, personas.nom, registro_cuentas.cuenta
-         * FROM abonos, registro_cuentas, familiares, ninios, personas
-         * WHERE abonos.id_regcuenta = registro_cuentas.id_regcuenta
-         * AND registro_cuentas.id_fam = familiares.id_fam
-         * AND familiares.id_ninio = ninios.id_ninio
-         * AND ninios.id_persona = personas.id_persona;
-         */
-       /* $abonos = Abono::join("registro_cuentas","registro_cuentas.id_regcuenta","abonos.id_regcuenta")
-        ->join("familiares","familiares.id_fam", "registro_cuentas.id_fam")
-        ->join("ninios","ninios.id_ninio","familiares.id_ninio")
-        ->join("personas","personas.id_persona", "ninios.id_persona")
-            ->select("abonos.id_abono","abonos.cantidad","abonos.fecha", "personas.nom as nombre", "registro_cuentas.cuenta")
-        ->get();*/
-        $abonos = Abono::join("registro_cuentas", "registro_cuentas.id_regcuenta", "abonos.id_regcuenta")
-            ->join("familiares", "familiares.id_fam", "registro_cuentas.id_fam")
-            ->join("ninios", "ninios.id_ninio", "familiares.id_ninio")
-            ->join("personas", "personas.id_persona", "ninios.id_persona")
-            ->join("personas as personas_tutor", "personas_tutor.id_persona", "familiares.id_persona")
+        $abonos = Abono::join('registro_cuentas', 'abonos.id_regcuenta', '=', 'registro_cuentas.id_regcuenta')
+            ->join('familiares', 'registro_cuentas.id_fam', '=', 'familiares.id_fam')
+            ->join('personas', 'familiares.id_persona', '=', 'personas.id_persona')
             ->select(
-                "abonos.id_abono",
-                "abonos.cantidad",
-                "abonos.fecha",
-                "personas.nom as nombre_ninio",
-                "personas_tutor.nom as nombre_tutor",
-                "registro_cuentas.cuenta"
+                'abonos.id_abono',
+                'abonos.cantidad',
+                'abonos.fecha',
+                'abonos.id_regcuenta',
+                \DB::raw("CONCAT(personas.nom, ' ', personas.ap) as nombre_familiar")
             )
             ->get();
-   
+
         return view('abonos.index', compact('abonos'));
     }
 
     public function create()
     {
-        return view('abonos.create');
+        // Mostramos el número de cuenta + nombre del familiar para que sea claro
+        $cuentas = RegistroCuenta::join('familiares', 'registro_cuentas.id_fam', '=', 'familiares.id_fam')
+            ->join('personas', 'familiares.id_persona', '=', 'personas.id_persona')
+            ->select(
+                'registro_cuentas.id_regcuenta',
+                'registro_cuentas.cuenta',
+                \DB::raw("CONCAT(personas.nom, ' ', personas.ap) as nombre_familiar")
+            )
+            ->get();
+
+        return view('abonos.create', compact('cuentas'));
     }
 
     public function store(Request $request)
     {
-    Abono::create([
-        'cantidad' => $request->cantidad,
-        'fecha' => $request->fecha,
-        'id_regcuenta' => $request->id_regcuenta
-    ]);
-
-    return redirect()->route('abonos.index');
+        Abono::create($request->all());
+        return redirect()->route('abonos.index');
     }
 
     public function edit(Abono $abono)
     {
-        return view('abonos.edit', compact('abono'));
+        $cuentas = RegistroCuenta::join('familiares', 'registro_cuentas.id_fam', '=', 'familiares.id_fam')
+            ->join('personas', 'familiares.id_persona', '=', 'personas.id_persona')
+            ->select(
+                'registro_cuentas.id_regcuenta',
+                'registro_cuentas.cuenta',
+                \DB::raw("CONCAT(personas.nom, ' ', personas.ap) as nombre_familiar")
+            )
+            ->get();
+
+        return view('abonos.edit', compact('abono', 'cuentas'));
     }
 
     public function update(Request $request, Abono $abono)

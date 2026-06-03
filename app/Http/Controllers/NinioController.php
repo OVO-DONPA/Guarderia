@@ -2,21 +2,35 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Ninio;
-use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Models\Ninio;
+use App\Models\Persona;
+use App\Models\Centro;
 
 class NinioController extends Controller
 {
     public function index()
     {
-        $ninios = Ninio::all();
+        $ninios = Ninio::join('personas', 'ninios.id_persona', '=', 'personas.id_persona')
+            ->join('centros', 'ninios.id_centro', '=', 'centros.id_centro')
+            ->select(
+                'ninios.id_ninio',
+                'ninios.matricula',
+                'ninios.fecha',
+                \DB::raw("CONCAT(personas.nom, ' ', personas.ap, ' ', personas.am) as nombre_persona"),
+                'centros.nom as nombre_centro'
+            )
+            ->get();
+
         return view('ninios.index', compact('ninios'));
     }
 
     public function create()
     {
-        return view('ninios.create');
+        $personas = Persona::select('id_persona', \DB::raw("CONCAT(nom, ' ', ap, ' ', am) as nombre"))->get();
+        $centros  = Centro::all();
+
+        return view('ninios.create', compact('personas', 'centros'));
     }
 
     public function store(Request $request)
@@ -27,7 +41,10 @@ class NinioController extends Controller
 
     public function edit(Ninio $ninio)
     {
-        return view('ninios.edit', compact('ninio'));
+        $personas = Persona::select('id_persona', \DB::raw("CONCAT(nom, ' ', ap, ' ', am) as nombre"))->get();
+        $centros  = Centro::all();
+
+        return view('ninios.edit', compact('ninio', 'personas', 'centros'));
     }
 
     public function update(Request $request, Ninio $ninio)

@@ -23,41 +23,40 @@
                     <div class="table-responsive">
                         <table class="table table-hover table-striped align-middle text-center">
                             <thead class="table-dark">
-                                <tr>
-                                    <th>ID Abono</th>
-                                    <th>Cantidad</th>
-                                    <th>Fecha</th>
-                                    <th>Nombre del niño</th>
-                                    <th>Acciones</th>
-                                </tr>
+                            <tr>
+                                <th>ID Abono</th>
+                                <th>Cantidad</th>
+                                <th>Fecha</th>
+                                <th>Familiar Responsable</th>
+                                <th>Acciones</th>
+                            </tr>
                             </thead>
 
                             <tbody>
-                                @foreach($abonos as $abono)
-                                    <tr>
-                                        <td class="fw-bold">{{$loop->index+1}}</td>
-                                        <td>${{number_format($abono->cantidad, 2)}}</td>
-                                        <td>
+                            @foreach($abonos as $abono)
+                            <tr>
+                                <td class="fw-bold">{{$abono->id_abono}}</td>
+                                <td>${{number_format($abono->cantidad, 2)}}</td>
+                                <td>
                                             <span class="badge bg-info text-dark">
                                                 {{$abono->fecha}}
                                             </span>
-                                        </td>
-                                        <td>{{$abono->nombre}}</td>
-                                        <td>
-                                            <a class="btn btn-warning px-4 mt-4" href="{{route('abonos.edit',  $abono->id_abono)}}">
-                                                Editar
-                                            </a>
-
-                                            <form action="{{route('abonos.destroy', $abono->id_abono)}}" method="post" style="display:inline;">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="btn btn-danger px-4 mt-4" onclick="return confirm('¿Eliminar abono?')">
-                                                    Eliminar
-                                                </button>
-                                            </form>
-                                        </td>
-                                    </tr>
-                                @endforeach
+                                </td>
+                                <td>{{$abono->nombre_familiar}}</td>
+                                <td>
+                                    <a class="btn btn-warning px-3 mt-2" href="{{route('abonos.edit', $abono->id_abono)}}">
+                                        Editar
+                                    </a>
+                                    <form action="{{route('abonos.destroy', $abono->id_abono)}}" method="post" style="display:inline;">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-danger px-3 mt-2" onclick="return confirm('¿Eliminar abono?')">
+                                            Eliminar
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            @endforeach
                             </tbody>
                         </table>
                     </div>
